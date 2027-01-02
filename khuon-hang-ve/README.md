@@ -1,0 +1,14 @@
+# Khuôn video "Hàng đã về"
+
+Dựng theo mẫu `23-hang-tet-da-ve-ban-2.mp4`: video dọc 1080x1920.
+
+## Làm video mới
+
+1. Bỏ ảnh món hàng (PNG đã xóa nền) vào `public/hang/`.
+2. Sửa chữ và tên ảnh trong `noi-dung.json`: 1 đến 4 nhóm, mỗi nhóm 1 đến 4 ảnh.
+3. Bỏ tiếng mới vào `public/` rồi ghi tên file ở dòng `"tieng"`. Để `""` nếu chưa có tiếng.
+   `tieng.m4a` là tiếng của video Hàng Tết (có lời đọc), chỉ hợp với đúng nội dung đó.
+4. Chỉnh số giây từng cảnh ở `"giay"` cho khớp lời đọc mới.
+5. Chạy `npm install` rồi `npm run xuat`. Video nằm ở `out/video.mp4`.
+
+`"hoaDao": false` sẽ bỏ cành đào và đèn lồng. Hai ảnh nền tiệm vẫn có băng rôn "Hàng Tết đã về tiệm!".
