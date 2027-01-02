@@ -65,11 +65,11 @@ const Canh3D: React.FC<{t: number; sap: number; kho: Kho}> = ({t, sap, kho}) => 
     <mesh position={[-4.2, 2, 1.3]} castShadow><cylinderGeometry args={[0.05, 0.07, 4.2, 10]} /><meshStandardMaterial color="#4b5058" /></mesh><mesh position={[-4.2, 4.1, 1.55]}><sphereGeometry args={[0.16, 16, 12]} /><meshBasicMaterial color="#ffe2a8" /></mesh>
   </>; };
 
-export const DongCua: React.FC<{sap: number}> = ({sap}) => { const fr = useCurrentFrame(), t = fr / FPS, kho = useKho(), a = f(sap + 0.75), l = useNay(a), c = useNay(a + 7), n = useNay(a + 14);
+export const DongCua: React.FC<{sap: number; nut?: string}> = ({sap, nut = 'Theo dõi tiệm nhé!'}) => { const fr = useCurrentFrame(), t = fr / FPS, kho = useKho(), a = f(sap + 0.75), l = useNay(a), c = useNay(a + 7), n = useNay(a + 14);
   return <AbsoluteFill style={{fontFamily: 'Tiem', fontWeight: 800, background: 'linear-gradient(#0b1440, #24357f 42%, #6a5a94 56%, #2a2a3a 60%)'}}>
     {Array.from({length: 60}, (_, i) => <div key={i} style={{position: 'absolute', left: random('x' + i) * 1080, top: random('y' + i) * 760, width: 3 + (i % 3) * 2, height: 3 + (i % 3) * 2, borderRadius: 9, background: '#fff', opacity: 0.35 + 0.35 * Math.sin(fr / 9 + i)}} />)}
     {kho && <ThreeCanvas width={1080} height={1920} shadows gl={{alpha: true, antialias: true}}><Canh3D t={t} sap={sap} kho={kho} /></ThreeCanvas>}
     <div style={{position: 'absolute', left: 340, top: 120, transform: `scale(${l})`}}><Logo rong={400} /></div>
     <div style={{position: 'absolute', top: 1320, width: 1080, transform: `scale(${c})`}}><Chu co={104}>TẠP HÓA BỈNH NỘI</Chu><Chu co={58} mau={KEM} vien="#3a060c">Thôn Nghĩa Hùng, xã Nghĩa Lâm</Chu><Chu co={58} mau={KEM} vien="#3a060c">Gọi / Zalo: 0327 670 175</Chu><Chu co={58} mau={KEM} vien="#3a060c">Mở cửa 6h đến 22h</Chu></div>
-    <div style={{position: 'absolute', left: 190, top: 1700, width: 700, height: 126, borderRadius: 63, background: '#1f6fe0', border: '5px solid #fff', boxSizing: 'border-box', color: '#fff', textAlign: 'center', fontSize: 76, lineHeight: '130px', transform: `scale(${n})`}}>Theo dõi tiệm nhé!</div>
+    <div style={{position: 'absolute', left: 190, top: 1700, width: 700, height: 126, borderRadius: 63, background: '#1f6fe0', border: '5px solid #fff', boxSizing: 'border-box', color: '#fff', textAlign: 'center', fontSize: Math.min(76, 1400 / nut.length), lineHeight: '130px', transform: `scale(${n})`}}>{nut}</div>
   </AbsoluteFill>; };

@@ -27,3 +27,5 @@ Máy xuất video cần có phông Noto Color Emoji.
 ## Cảnh kết 3D đóng cửa tiệm
 
 `src/dong-cua.tsx` dùng được cho mọi video: `<DongCua sap={2.8} />`, `sap` là giây cửa đóng sập tính từ đầu cảnh. Xem riêng bằng bản dựng `DongCua`. Khi xuất cần thêm `--gl=swangle` trên máy không có card màn hình.
+
+Đổi chữ trên nút cuối cảnh: `<DongCua sap={2.8} nut="Bình luận số của nhà bạn!" />`. Video Hộp bánh dùng cách này, tiếng trộn bằng `python am-thanh/tron-hop-banh.py`.
