@@ -69,7 +69,7 @@ const CanhDao = () => {
   </svg>;
 };
 
-export const Logo: React.FC<{rong: number}> = ({rong}) => <Img src={staticFile('logo.png')} style={{width: rong, height: rong, filter: 'drop-shadow(0 12px 22px #0008)'}} />;
+export const Logo: React.FC<{rong: number}> = ({rong}) => <Img src={staticFile('logo.svg')} style={{width: rong, height: rong, filter: 'drop-shadow(0 12px 22px #0008)'}} />;
 
 export const PhaoGiay: React.FC<{x: number; y: number; tre?: number; so?: number}> = ({x, y, tre = 0, so = 46}) => {
   const t = (useCurrentFrame() - tre) / FPS;
