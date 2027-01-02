@@ -12,3 +12,8 @@ Dựng theo mẫu `23-hang-tet-da-ve-ban-2.mp4`: video dọc 1080x1920.
 5. Chạy `npm install` rồi `npm run xuat`. Video nằm ở `out/video.mp4`.
 
 `"hoaDao": false` sẽ bỏ cành đào và đèn lồng. Hai ảnh nền tiệm vẫn có băng rôn "Hàng Tết đã về tiệm!".
+
+## Video kể chuyện bằng ảnh: hộp bánh hay kim chỉ
+
+Cảnh và lời nằm ở `src/hop-banh.tsx`, tiếng ở `public/tieng-hop-banh.m4a`. Xuất bằng `npm run xuat-hop-banh`.
+Máy xuất video cần có phông Noto Color Emoji.

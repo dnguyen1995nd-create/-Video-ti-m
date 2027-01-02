@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "xem": "remotion studio src/index.tsx",
-    "xuat": "remotion render src/index.tsx HangVe out/video.mp4 --crf=18"
+    "xuat": "remotion render src/index.tsx HangVe out/video.mp4 --crf=18",
+    "xuat-hop-banh": "remotion render src/index.tsx HopBanh out/hop-banh.mp4 --crf=18"
   },
   "dependencies": {
     "@remotion/cli": "4.0.553",
