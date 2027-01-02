@@ -1,96 +1,96 @@
 {
- "dai": 40.3333,
+ "dai": 34.7667,
  "loi": [
   {
    "id": "1",
    "ai": "con",
    "noi": "Nợ mẹ bảy gói,|hôm nay mình quyết trả hết!",
    "tu": 0.12,
-   "den": 3.12
+   "den": 2.716
   },
   {
    "id": "2",
    "ai": "me",
    "noi": "Trông tiệm một buổi,|mẹ trừ một gói!",
-   "tu": 3.694,
-   "den": 6.294
+   "tu": 3.184,
+   "den": 5.29
   },
   {
    "id": "3",
    "ai": "con",
    "noi": "Buổi một, còn sáu!",
-   "tu": 7.014,
-   "den": 8.514
+   "tu": 5.992,
+   "den": 7.233
   },
   {
    "id": "4",
    "ai": "con",
    "noi": "Buổi hai, còn năm!",
-   "tu": 8.664,
-   "den": 10.164
+   "tu": 7.633,
+   "den": 8.821
   },
   {
    "id": "5",
    "ai": "con",
    "noi": "Buổi ba, còn bốn!|Sắp hết nợ rồi!",
-   "tu": 10.314,
-   "den": 12.914
+   "tu": 9.221,
+   "den": 11.458
   },
   {
    "id": "6",
    "ai": "con",
    "noi": "Tự nhiên, hộp bánh bơ|nó gọi tên mình...",
-   "tu": 13.652,
-   "den": 16.452
+   "tu": 12.12,
+   "den": 14.95
   },
   {
    "id": "7",
    "ai": "con",
    "noi": "Ăn đúng một cái thôi nhé...",
-   "tu": 16.752,
-   "den": 18.652
+   "tu": 15.25,
+   "den": 16.465
   },
   {
    "id": "8",
    "ai": "con",
    "noi": "Thôi chết, mẹ về!",
-   "tu": 19.78,
-   "den": 21.18
+   "tu": 17.482,
+   "den": 18.501
   },
   {
    "id": "9",
    "ai": "me",
    "noi": "Nguyên cả hộp này,|mẹ tính bốn gói!",
-   "tu": 22.077,
-   "den": 24.677
+   "tu": 19.524,
+   "den": 21.817
   },
   {
    "id": "10",
    "ai": "con",
    "noi": "Bốn cộng bốn, là tám...",
-   "tu": 25.397,
-   "den": 27.297
+   "tu": 22.333,
+   "den": 24.157
   },
   {
    "id": "11",
    "ai": "con",
    "noi": "Trả nợ ba buổi,|mà nợ nhiều hơn lúc đầu!",
-   "tu": 27.597,
-   "den": 30.397
+   "tu": 24.457,
+   "den": 26.699
   },
   {
    "id": "12",
    "ai": "con",
    "noi": "Theo bạn,|bao giờ mình mới trả hết?|Bình luận cho mình với!",
-   "tu": 31.269,
-   "den": 35.069
+   "tu": 27.439,
+   "den": 30.198
   },
   {
    "id": "13",
    "ai": "con",
    "noi": "Thèm thì ghé tiệm nhé!|Tạp hóa Bỉnh Nội!",
-   "tu": 35.609,
-   "den": 38.409
+   "tu": 30.758,
+   "den": 32.857
   }
  ]
 }

@@ -17,3 +17,9 @@ Dựng theo mẫu `23-hang-tet-da-ve-ban-2.mp4`: video dọc 1080x1920.
 
 Cảnh và lời nằm ở `src/hop-banh.tsx`, tiếng ở `public/tieng-hop-banh.m4a`. Xuất bằng `npm run xuat-hop-banh`.
 Máy xuất video cần có phông Noto Color Emoji.
+
+## Trông tiệm hộ mẹ, Tập 4
+
+- Lời: `am-thanh/loi-tap-4.json`. Giọng từng câu: `am-thanh/giong-tap-4/`.
+- Trộn giọng, nhạc, hiệu ứng (cần Python có numpy và ffmpeg): `python am-thanh/tron.py am-thanh/giong-tap-4`, hình tự khớp theo giờ mới.
+- Xuất video: `npm run xuat-tap-4`.
