@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, random, spring, staticFile, useCurrentFrame} from 'remotion';
-import {Chu, DO, DO_NEN, FPS, KEM, Khung, Logo, Nen, Nhan, PhaoGiay, VANG, XANH, XANH_NEN, f, kep, useNay} from './hang-ve';
+import {DongCua} from './dong-cua';
+import {Chu, DO, DO_NEN, FPS, KEM, Khung, Nen, PhaoGiay, VANG, XANH, XANH_NEN, f, kep, useNay} from './hang-ve';
 
 // Chữ chạy theo lời đọc: [bắt đầu, kết thúc, câu]
 const LOI: [number, number, string][] = [
@@ -99,13 +100,10 @@ const Hoi = () => {
   </AbsoluteFill>;
 };
 
-const Ket = () => <AbsoluteFill><Nen mau={DO_NEN} sang="#e8893fbb" y={38} />
-  <div style={{position: 'absolute', left: 215, top: 330, transform: `scale(${useNay(0)})`}}><Logo rong={650} /></div><PhaoGiay x={540} y={650} tre={3} />
-  <div style={{position: 'absolute', top: 1060, width: 1080, transform: `scale(${useNay(6)})`}}><Chu co={108}>TẠP HÓA BỈNH NỘI</Chu></div>
-  <div style={{position: 'absolute', top: 1230, width: 1080, transform: `scale(${useNay(11)})`}}><Chu co={62} mau={KEM} vien="#3a060c">Thôn Nghĩa Hùng, xã Nghĩa Lâm</Chu><Chu co={62} mau={KEM} vien="#3a060c">Gọi / Zalo: 0327 670 175</Chu></div>
-  <Nhan co={78} tre={18} style={{top: 1470}}>Bình luận số của nhà bạn!</Nhan></AbsoluteFill>;
+// Cảnh kết 3D: cửa sập sau 2,8 giây, khớp với SAP trong am-thanh/tron-hop-banh.py
+const Ket = () => <DongCua sap={2.8} nut="Bình luận số của nhà bạn!" />;
 
-const CANH: [React.FC, number, number][] = [[MoDau, 0, 3.28], [NocTu, 3.28, 6.9], [TreoLen, 6.9, 9.5], [KimChi, 9.5, 11.52], [OTiem, 11.52, 14.42], [Hoi, 14.42, 18.2], [Ket, 18.2, 20.6]];
+const CANH: [React.FC, number, number][] = [[MoDau, 0, 3.28], [NocTu, 3.28, 6.9], [TreoLen, 6.9, 9.5], [KimChi, 9.5, 11.52], [OTiem, 11.52, 14.42], [Hoi, 14.42, 18.2], [Ket, 18.2, 24.6]];
 export const HopBanh: React.FC = () => <AbsoluteFill style={{fontFamily: 'Tiem', fontWeight: 800, background: '#000'}}>
   {CANH.map(([C, a, b], i) => <Sequence key={i} from={f(a)} durationInFrames={f(b) - f(a)}><C /></Sequence>)}
   <PhuDe /><Khung /><Audio src={staticFile('tieng-hop-banh.m4a')} /></AbsoluteFill>;
