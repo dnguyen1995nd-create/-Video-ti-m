@@ -23,3 +23,7 @@ Máy xuất video cần có phông Noto Color Emoji.
 - Lời: `am-thanh/loi-tap-4.json`. Giọng từng câu: `am-thanh/giong-tap-4/`.
 - Trộn giọng, nhạc, hiệu ứng (cần Python có numpy và ffmpeg): `python am-thanh/tron.py am-thanh/giong-tap-4`, hình tự khớp theo giờ mới.
 - Xuất video: `npm run xuat-tap-4`.
+
+## Cảnh kết 3D đóng cửa tiệm
+
+`src/dong-cua.tsx` dùng được cho mọi video: `<DongCua sap={2.8} />`, `sap` là giây cửa đóng sập tính từ đầu cảnh. Xem riêng bằng bản dựng `DongCua`. Khi xuất cần thêm `--gl=swangle` trên máy không có card màn hình.
