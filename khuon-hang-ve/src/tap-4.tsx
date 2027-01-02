@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
-import {Chu, DO, DO_NEN, FPS, KEM, Khung, Logo, Nen, Nhan, PhaoGiay, XANH, XANH_NEN, f, kep, useNay} from './hang-ve';
+import {Chu, DO, DO_NEN, FPS, KEM, Khung, Nen, Nhan, PhaoGiay, XANH, XANH_NEN, f, kep, useNay} from './hang-ve';
+import {DongCua} from './dong-cua';
 import gio from './tap-4.json';
 
 // Mọi mốc thời gian lấy từ tap-4.json (do am-thanh/tron.py ghi ra), nên đổi giọng thì hình tự khớp lại.
@@ -102,13 +103,7 @@ const Ket = () => { const fr = useCurrentFrame(), nay = useNay(2), b = f((L(13).
   if (fr < b) return <AbsoluteFill><Tiem toi={0.1} />
     {([['saturn', 330, 850, 330, -12], ['danisa', 560, 800, 340, 4], ['hat-bi', 770, 850, 290, 12], ['cosy', 430, 1010, 300, -5], ['chocopie', 680, 1030, 320, 7]] as const).map(([a, x, y, w, g], i) => <Hang key={a} a={a} x={x} y={y + roi(i)} w={w} xoay={g} />)}<Hinh c="🧺" x={540} y={1190} s={370} />
     <div style={{position: 'absolute', top: 190, width: 1080, transform: `rotate(-3deg) scale(${nay})`}}><Chu co={150}>THÈM THÌ GHÉ!</Chu></div></AbsoluteFill>;
-  return <Sequence from={b}><KetLogo /></Sequence>; };
-const KetLogo = () => <AbsoluteFill><Nen mau={DO_NEN} sang="#e8893fbb" y={36} />
-  <div style={{position: 'absolute', left: 240, top: 250, transform: `scale(${useNay(0)})`}}><Logo rong={600} /></div><PhaoGiay x={540} y={560} tre={3} />
-  <div style={{position: 'absolute', top: 920, width: 1080, transform: `scale(${useNay(5)})`}}><Chu co={112}>TẠP HÓA BỈNH NỘI</Chu></div>
-  <div style={{position: 'absolute', top: 1085, width: 1080, transform: `scale(${useNay(9)})`}}><Chu co={62} mau={KEM} vien="#3a060c">Thôn Nghĩa Hùng, xã Nghĩa Lâm</Chu><Chu co={62} mau={KEM} vien="#3a060c">Gọi / Zalo: 0327 670 175</Chu><Chu co={62} mau={KEM} vien="#3a060c">Mở cửa 6h đến 22h</Chu></div>
-  <div style={{position: 'absolute', left: 190, top: 1375, width: 700, height: 130, borderRadius: 65, background: '#1f6fe0', border: '5px solid #fff', boxSizing: 'border-box', color: '#fff', textAlign: 'center', fontSize: 78, lineHeight: '134px', transform: `scale(${useNay(14)})`}}>Theo dõi tiệm nhé!</div></AbsoluteFill>;
-
+  return <Sequence from={b}><DongCua sap={gio.sap - L(13).tu - b / FPS} /></Sequence>; };
 // Phụ đề chạy theo lời; câu có dấu | thì tách làm hai nhịp theo độ dài
 const DE = gio.loi.flatMap((c) => { const p = c.noi.split('|'), tong = p.join('').length; let a = c.tu; return p.map((x) => { const b = a + (c.den - c.tu) * x.length / tong, o = {a, b, x, me: c.ai === 'me'}; a = b; return o; }); });
 const PhuDe = () => { const t = useCurrentFrame() / FPS, c = DE.find((x) => t >= x.a && t < x.b + 0.05); if (!c || t >= L(13).tu + (L(13).den - L(13).tu) * 0.5) return null;

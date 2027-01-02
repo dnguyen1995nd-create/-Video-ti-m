@@ -17,12 +17,14 @@ for c in loi:
         c['dai']=len(x)/sr
     gi.append((t,x));c['tu']=round(t,3);c['den']=round(t+c['dai'],3);t+=c['dai']+c['nghi']
 dai=round(np.ceil(t*30)/30,4);N=int(dai*sr);T=lambda i:next(c for c in loi if c['id']==str(i))['tu'];D=lambda i:next(c for c in loi if c['id']==str(i))['den']
-json.dump({'dai':dai,'loi':[{k:c[k] for k in('id','ai','noi','tu','den')} for c in loi]},open(G+'/../src/tap-4.json','w'),ensure_ascii=False,indent=1)
+SAP=T(13)+(D(13)-T(13))*.5+2.8  # cửa đóng sập ở cảnh kết 3D
+json.dump({'dai':dai,'sap':round(SAP,3),'loi':[{k:c[k] for k in('id','ai','noi','tu','den')} for c in loi]},open(G+'/../src/tap-4.json','w'),ensure_ascii=False,indent=1)
 hz=lambda n:440*2**((n-69)/12)
+def tat(x,ms=25): k=int(ms*sr/1000);x=x.copy();x[-k:]*=np.linspace(1,0,k);return x
 def go(n,d=.5,s=1):   # đàn gỗ
-    q=np.arange(int(d*sr))/sr;f=hz(n);return s*(np.sin(2*np.pi*f*q)*np.exp(-7*q)+.35*np.sin(2*np.pi*4*f*q)*np.exp(-22*q)+.12*np.sin(2*np.pi*9.2*f*q)*np.exp(-60*q))*np.minimum(1,q/.002)
+    q=np.arange(int(d*sr))/sr;f=hz(n);return tat(s*(np.sin(2*np.pi*f*q)*np.exp(-7*q)+.35*np.sin(2*np.pi*4*f*q)*np.exp(-22*q)+.12*np.sin(2*np.pi*9.2*f*q)*np.exp(-60*q))*np.minimum(1,q/.002))
 def tram(n,d=.42):
-    q=np.arange(int(d*sr))/sr;f=hz(n);return (np.sin(2*np.pi*f*q)+.4*np.sin(4*np.pi*f*q)+.15*np.sin(6*np.pi*f*q))*np.exp(-5*q)*np.minimum(1,q/.005)
+    q=np.arange(int(d*sr))/sr;f=hz(n);return tat((np.sin(2*np.pi*f*q)+.4*np.sin(4*np.pi*f*q)+.15*np.sin(6*np.pi*f*q))*np.exp(-5*q)*np.minimum(1,q/.005))
 def lac(d=.05): q=np.arange(int(d*sr))/sr;return np.diff(rng.normal(size=q.size+1))*np.exp(-70*q)
 def trong(): q=np.arange(int(.16*sr))/sr;return np.sin(2*np.pi*(55*q+6*(1-np.exp(-35*q))))*np.exp(-18*q)
 m=np.zeros(N+2*sr);h=np.zeros(N+2*sr)
@@ -30,7 +32,7 @@ def dat(b,a,x,g=1): i=int(a*sr);x=x[:max(0,len(b)-i)];b[i:i+len(x)]+=x*g
 # tâm trạng: (từ, đến, kiểu, vòng hợp âm [gốc, 3 nốt])
 C=(48,[60,64,67]);Gg=(43,[59,62,67]);Am=(45,[57,60,64]);F=(41,[57,60,65]);E=(40,[56,59,64]);Dm=(38,[57,62,65]);DD=(50,[62,66,69]);EE=(40,[64,68,71])
 DOAN=[(0,T(3),'vui',[C,Gg,Am,F]),(T(3),T(4),'len',[C]),(T(4),T(5),'len',[DD]),(T(5),D(5)+.4,'len',[EE]),
- (T(6),D(7)+.35,'ren',[Am,E,Am,Dm]),(D(8)+.1,T(9),'am',[Am]),(T(9),T(10),'ren',[Dm,E]),(T(10),T(12),'am',[Am,E,F,E]),(T(12),T(13),'vui',[F,Gg,Am,Gg]),(T(13),dai-.1,'vui',[C,F,Gg,C])]
+ (T(6),D(7)+.35,'ren',[Am,E,Am,Dm]),(D(8)+.1,T(9),'am',[Am]),(T(9),T(10),'ren',[Dm,E]),(T(10),T(12),'am',[Am,E,F,E]),(T(12),T(13),'vui',[F,Gg,Am,Gg]),(T(13),SAP-.1,'vui',[C,F,Gg,C]),(SAP+.45,dai-1.2,'ren',[C,F,C])]
 for a,b,k,ha in DOAN:
     q0=int(np.ceil((a-.12)/NHIP-1e-3))
     for q in range(q0,999):
@@ -71,13 +73,24 @@ dat(h,D(7)+.12,rac(),.28);dat(h,D(7)+.5,rac(),.24)
 dat(h,T(8)-.12,chuong(1318,.9),.2);dat(h,T(8)-.02,chuong(1046,.9),.2);dat(h,D(8)-.35,dong(),.6)
 dat(h,D(9)-.35,dong(),.5);dat(h,D(10)-.4,dong(),.6);dat(h,D(11)+.02,tuot(),.16)
 for k in range(4): dat(h,T(12)+1.0+k*.27,bup(560+k*70),.2)
-dat(h,T(13)+1.3,chuong(1568),.13)
+def cua(d):  # cửa xếp sắt kéo: lách cách từng nan, nhanh dần
+    x=np.zeros(int(d*sr)+sr);q=0.
+    while q<d:
+        n=int(.06*sr);e=np.exp(-np.arange(n)/500);z=np.arange(n)/sr
+        dat(x,q,(rng.normal(size=n)*.5+np.sin(2*np.pi*rng.uniform(900,1500)*z)+.6*np.sin(2*np.pi*rng.uniform(2300,3200)*z))*e,rng.uniform(.5,1));q+=.075-.03*q/d
+    return x[:int(d*sr)+int(.1*sr)]
+def sapcua(): # cửa sập: trầm + ngân kim loại
+    q=np.arange(int(.9*sr))/sr;return 1.1*np.sin(2*np.pi*(58*q+8*(1-np.exp(-30*q))))*np.exp(-9*q)+.5*rng.normal(size=q.size)*np.exp(-45*q)+sum(.16*np.sin(2*np.pi*f*q)*np.exp(-e*q) for f,e in((410,7),(667,9),(1130,12),(1870,16)))
+a13=SAP-2.8
+dat(h,a13+.55,cua(1.15),.2);dat(h,a13+2.1,cua(.68),.24);dat(h,SAP-.03,sapcua(),.75)
+dat(h,SAP+.3,bup(480),.25);dat(h,SAP+.36,rac(),.05);dat(h,SAP+.75,chuong(1568,1.2),.16);dat(h,SAP+.98,bup(600),.15);dat(h,SAP+1.22,bup(720),.15)
 # nhạc nhường lời
 m,h=m[:N],h[:N];m/=np.sqrt(np.mean(m[abs(m)>1e-3]**2));v=np.zeros(N)
 muc=np.full(N,.135)
 for c,(a,x) in zip(loi,gi):
     muc[int(max(0,a-.05)*sr):int((a+c['dai']+.05)*sr)]=.062
     if x is not None: dat(v,a,x)
+muc[int((D(13)+.05)*sr):int((SAP+.3)*sr)]=.06  # nhường tiếng cửa kéo
 w=int(.12*sr);muc=np.convolve(np.pad(muc,w,'edge'),np.hanning(w)/np.hanning(w).sum(),'same')[w:-w]
 x=v+m*muc+h
 x[-int(.5*sr):]*=np.linspace(1,0,int(.5*sr));x=np.tanh(x*1.25)/np.tanh(1.25)*.92
